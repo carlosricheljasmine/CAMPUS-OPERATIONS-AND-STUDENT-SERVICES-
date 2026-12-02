@@ -1,19 +1,15 @@
 <?php
-// Update these values to match your local MySQL setup.
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'campus_operations');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+// Database connection (PDO). Edit the values below.
+$DB_HOST = 'localhost';
+$DB_NAME = 'campus_db';
+$DB_USER = 'root';
+$DB_PASS = '';
 
-function db(): PDO {
-    static $pdo = null;
-    if ($pdo === null) {
-        $dsn = 'mysql:host='.DB_HOST.';dbname='.DB_NAME.';charset=utf8mb4';
-        $pdo = new PDO($dsn, DB_USER, DB_PASS, [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES => false
-        ]);
-    }
-    return $pdo;
+try {
+    $pdo = new PDO("mysql:host=$DB_HOST;dbname=$DB_NAME;charset=utf8mb4", $DB_USER, $DB_PASS, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    ]);
+} catch (PDOException $e) {
+    die('Database connection failed. Check config/database.php');
 }

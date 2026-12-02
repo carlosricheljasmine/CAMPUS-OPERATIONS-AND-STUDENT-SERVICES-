@@ -1,72 +1,26 @@
-# Campus Operations and Student Services System
+# Campus Operations and Student Services
 
-A PHP + MySQL web application starter project for managing campus service requests, facility maintenance reports, user accounts, and basic student records.
+A PHP + MySQL web portal for student services and campus operations with role-based access (admin, student, faculty).
 
-## Technology stack
-- PHP 8.0+
-- MySQL 5.7+ / MariaDB
-- HTML5, CSS3, JavaScript
-- Apache via XAMPP
-- Git and GitHub
+## Structure
+| Path | Purpose |
+|---|---|
+| `index.php`, `login.php`, `register.php`, `dashboard.php`, `logout.php` | Core pages |
+| `config/` | Database connection |
+| `admin/`, `student/`, `faculty/` | Role modules |
+| `services/` | Student services module |
+| `operations/` | Campus operations module |
+| `includes/` | Reusable header, footer, auth helpers |
+| `assets/` | CSS, JS, images |
+| `database/` | SQL schema |
+| `documentation/` | Project docs |
 
-## Features included
-- Session-based sign in and sign out
-- Role-aware user management page (Administrator and Registrar Staff)
-- Dashboard summary cards
-- Student service request submission and tracking
-- Campus facility issue reporting and tracking
-- Responsive professional campus-management interface
-- PDO prepared statements, output escaping, and CSRF token checks
+## Installation
+1. Install XAMPP/WAMP/Laragon (PHP 8+ and MySQL).
+2. Copy this folder to `htdocs` (or `www`).
+3. Import `database/campus_db.sql` in phpMyAdmin.
+4. Edit `config/database.php` with your DB credentials.
+5. Open `http://localhost/Campus-Operations-and-Student-Services/`.
+6. Register an account, then make it admin: `UPDATE users SET role='admin' WHERE email='you@example.com';`
 
-## Setup using XAMPP
-1. Install and open XAMPP.
-2. Start **Apache** and **MySQL**.
-3. Copy the `Campus-Operations-and-Student-Services` folder into `C:\\xampp\\htdocs\\`.
-4. Open `http://localhost/phpmyadmin`.
-5. Import `database/campus_operations.sql`.
-6. Check `config/database.php`. The default XAMPP settings are host `localhost`, database `campus_operations`, user `root`, and blank password.
-7. Open `http://localhost/Campus-Operations-and-Student-Services/`.
-8. Sign in with the demo account below.
-
-## Demo account
-- Email: `admin@campus.edu`
-- Password: `password`
-
-Change the demo password and remove demo credentials before any real deployment.
-
-## GitHub upload
-Create a repository named `Campus-Operations-and-Student-Services`. Upload the project files and folders, or run:
-
-```bash
-git init
-git add .
-git commit -m "Initial Campus Operations and Student Services system"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/Campus-Operations-and-Student-Services.git
-git push -u origin main
-```
-
-Replace `YOUR-USERNAME` with your GitHub username.
-
-## Project structure
-```text
-Campus-Operations-and-Student-Services/
-├── assets/css/style.css
-├── assets/js/app.js
-├── config/database.php
-├── database/campus_operations.sql
-├── includes/functions.php
-├── documentation/
-├── index.php
-├── login.php
-├── dashboard.php
-├── services.php
-├── operations.php
-├── users.php
-├── logout.php
-├── README.md
-└── .gitignore
-```
-
-## Important notes
-This is an academic starter implementation, not a production-ready campus information system. Before real deployment, add password reset, account creation approval, audit logs, stronger authorization policies for every record, backups, HTTPS, rate limiting, and thorough testing. Restrict database credentials and never commit secrets or real student personal information to a public repository.
+If you use a different folder name, update `base_url()` in `includes/auth.php`.
