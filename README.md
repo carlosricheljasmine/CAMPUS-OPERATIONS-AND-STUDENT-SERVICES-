@@ -1,72 +1,40 @@
-# Campus Operations and Student Services System
+# Campus Operations and Student Services
 
-A PHP + MySQL web application starter project for managing campus service requests, facility maintenance reports, user accounts, and basic student records.
+A Streamlit + SQLite demo portal for student service requests, campus issue reporting, announcements, and account administration.
 
-## Technology stack
-- PHP 8.0+
-- MySQL 5.7+ / MariaDB
-- HTML5, CSS3, JavaScript
-- Apache via XAMPP
-- Git and GitHub
+## Features
+- Login with role-based navigation (Admin, Staff, Student)
+- Dashboard summary and latest announcements
+- Student service request submission and staff status updates
+- Campus facility/operations reports and status tracking
+- Announcements posting (Admin/Staff)
+- User creation and activation/deactivation (Admin)
+- SQLite database auto-created at first launch with sample announcements and a demo admin account
 
-## Features included
-- Session-based sign in and sign out
-- Role-aware user management page (Administrator and Registrar Staff)
-- Dashboard summary cards
-- Student service request submission and tracking
-- Campus facility issue reporting and tracking
-- Responsive professional campus-management interface
-- PDO prepared statements, output escaping, and CSRF token checks
+## Run locally
+1. Install Python 3.10 or newer.
+2. Open a terminal in this project folder.
+3. Create and activate a virtual environment (recommended):
+   - Windows: `py -m venv .venv` then `.venv\\Scripts\\activate`
+   - macOS/Linux: `python3 -m venv .venv` then `source .venv/bin/activate`
+4. Install dependencies: `pip install -r requirements.txt`
+5. Start: `streamlit run app.py`
 
-## Setup using XAMPP
-1. Install and open XAMPP.
-2. Start **Apache** and **MySQL**.
-3. Copy the `Campus-Operations-and-Student-Services` folder into `C:\\xampp\\htdocs\\`.
-4. Open `http://localhost/phpmyadmin`.
-5. Import `database/campus_operations.sql`.
-6. Check `config/database.php`. The default XAMPP settings are host `localhost`, database `campus_operations`, user `root`, and blank password.
-7. Open `http://localhost/Campus-Operations-and-Student-Services/`.
-8. Sign in with the demo account below.
+## Demo login
+- Username: `admin`
+- Password: `Admin123!`
 
-## Demo account
-- Email: `admin@campus.edu`
-- Password: `password`
+Change this demo password and use non-sensitive sample data before presenting. This is a classroom prototype, not a production-ready campus system.
 
-Change the demo password and remove demo credentials before any real deployment.
+## GitHub guide
+1. Create a new GitHub repository.
+2. Upload `app.py`, `requirements.txt`, `README.md`, `.gitignore`, and the documentation folder.
+3. Do not upload real student information, credentials, or a live database. The `.gitignore` excludes database files by default; remove the database file from the staged commit if it was created locally.
+4. For Streamlit Community Cloud, connect the repository, choose `app.py` as the main file, and deploy.
+5. If deployed publicly, replace demo credentials and add proper secrets/hosting controls before sharing.
 
-## GitHub upload
-Create a repository named `Campus-Operations-and-Student-Services`. Upload the project files and folders, or run:
+## Database
+SQLite database file: `campus_ops.db`. It is initialized automatically on first run. Tables: `users`, `service_requests`, `campus_issues`, and `announcements`.
 
-```bash
-git init
-git add .
-git commit -m "Initial Campus Operations and Student Services system"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/Campus-Operations-and-Student-Services.git
-git push -u origin main
-```
-
-Replace `YOUR-USERNAME` with your GitHub username.
-
-## Project structure
-```text
-Campus-Operations-and-Student-Services/
-├── assets/css/style.css
-├── assets/js/app.js
-├── config/database.php
-├── database/campus_operations.sql
-├── includes/functions.php
-├── documentation/
-├── index.php
-├── login.php
-├── dashboard.php
-├── services.php
-├── operations.php
-├── users.php
-├── logout.php
-├── README.md
-└── .gitignore
-```
-
-## Important notes
-This is an academic starter implementation, not a production-ready campus information system. Before real deployment, add password reset, account creation approval, audit logs, stronger authorization policies for every record, backups, HTTPS, rate limiting, and thorough testing. Restrict database credentials and never commit secrets or real student personal information to a public repository.
+## Important limitations
+This is a student project prototype. It uses local SQLite storage and basic role-based access. Before real deployment, add password reset, audit logs, CSRF/session hardening, backups, stronger authorization review, privacy notices, and a managed database.
