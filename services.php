@@ -1,0 +1,10 @@
+<?php
+require_once 'includes/functions.php'; require_login(); $pdo=db();
+if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();$type=trim($_POST['request_type']??'');$details=trim($_POST['details']??'');
+if($type && $details){$s=$pdo->prepare('INSERT INTO service_requests(user_id,request_type,details) VALUES(?,?,?)');$s->execute([current_user()['id'],$type,$details]);set_flash('Your student service request was submitted.');}else set_flash('Please complete all fields.','error');redirect('services.php');}
+$list=$pdo->prepare('SELECT * FROM service_requests WHERE user_id=? ORDER BY created_at DESC');$list->execute([current_user()['id']]);$rows=$list->fetchAll();
+page_header('Student Services'); ?>
+<div class="page-heading"><div><div class="eyebrow">STUDENT SUPPORT</div><h1>Student Services</h1><p class="muted">Submit and track requests for assistance from campus offices.</p></div></div>
+<div class="content-grid"><section class="panel"><h2>New service request</h2><form method="post"><input type="hidden" name="csrf" value="<?=e(csrf_token())?>"><label>Request category</label><select name="request_type" required><option value="">Choose a service</option><option>Certificate / Document Request</option><option>Enrollment Assistance</option><option>Scholarship / Financial Aid</option><option>Guidance and Counseling</option><option>Student ID Assistance</option><option>Other Concern</option></select><label>Details</label><textarea name="details" rows="5" required placeholder="Describe the assistance you need..."></textarea><button class="btn primary">Submit request</button></form></section>
+<section class="panel"><h2>My requests</h2><?php if(!$rows):?><p class="empty">You have no requests yet.</p><?php else:?><div class="request-list"><?php foreach($rows as $r):?><article class="request-item"><div><strong>#<?=e($r['id'])?> · <?=e($r['request_type'])?></strong><p><?=e($r['details'])?></p><small><?=e(date('M d, Y',strtotime($r['created_at'])))?></small></div><span class="status"><?=e($r['status'])?></span></article><?php endforeach;?></div><?php endif;?></section></div>
+<?php page_footer(); ?>

@@ -1,0 +1,10 @@
+<?php
+require_once 'includes/functions.php'; require_login();$pdo=db();
+if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();$facility=trim($_POST['facility']??'');$issue=trim($_POST['issue']??'');$priority=$_POST['priority']??'Normal';
+if($facility&&$issue&&in_array($priority,['Low','Normal','High','Urgent'],true)){$s=$pdo->prepare('INSERT INTO maintenance_requests(user_id,facility,issue,priority) VALUES(?,?,?,?)');$s->execute([current_user()['id'],$facility,$issue,$priority]);set_flash('Facility issue reported successfully.');}else set_flash('Please complete the form correctly.','error');redirect('operations.php');}
+$q=$pdo->prepare('SELECT * FROM maintenance_requests WHERE user_id=? ORDER BY created_at DESC');$q->execute([current_user()['id']]);$rows=$q->fetchAll();
+page_header('Campus Operations');?>
+<div class="page-heading"><div><div class="eyebrow">FACILITIES & OPERATIONS</div><h1>Campus Operations</h1><p class="muted">Report facility concerns and monitor your submitted reports.</p></div></div>
+<div class="content-grid"><section class="panel"><h2>Report a facility issue</h2><form method="post"><input type="hidden" name="csrf" value="<?=e(csrf_token())?>"><label>Building / facility</label><input name="facility" required placeholder="e.g. Library, Room 204"><label>Describe the issue</label><textarea name="issue" rows="5" required placeholder="Explain the problem and its location..."></textarea><label>Priority</label><select name="priority"><option>Normal</option><option>Low</option><option>High</option><option>Urgent</option></select><button class="btn primary">Submit report</button></form></section>
+<section class="panel"><h2>My facility reports</h2><?php if(!$rows):?><p class="empty">No facility reports submitted.</p><?php else:?><div class="request-list"><?php foreach($rows as $r):?><article class="request-item"><div><strong><?=e($r['facility'])?></strong><p><?=e($r['issue'])?></p><small><?=e($r['priority'])?> priority · <?=e(date('M d, Y',strtotime($r['created_at'])))?></small></div><span class="status"><?=e($r['status'])?></span></article><?php endforeach;?></div><?php endif;?></section></div>
+<?php page_footer();?>
