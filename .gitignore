@@ -1,0 +1,20 @@
+# Local configuration and secrets
+.env
+config/database.local.php
+*.log
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Runtime uploads and temporary files
+uploads/*
+!uploads/.gitkeep
+tmp/
+cache/
+
+# Dependencies / generated artifacts
+vendor/
+node_modules/
