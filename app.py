@@ -75,17 +75,31 @@ init_db()
 # ---------- Styling ----------
 st.markdown("""
 <style>
-:root { --navy:#12233f; --blue:#2559a7; --teal:#16a6a1; }
-.block-container { padding-top: 1.5rem; padding-bottom: 2rem; }
-.hero { background: linear-gradient(120deg,#142b4d,#2563a6); color:white; padding:1.5rem 1.7rem; border-radius:18px; margin-bottom:1rem; }
-.hero h1 { color:white; margin:0 0 .35rem 0; font-size:2rem; }
-.hero p { color:#e4efff; margin:0; }
-.metric-card { background:#f3f7fc; border:1px solid #e2eaf5; border-radius:14px; padding:1rem 1.1rem; }
-.metric-label { color:#5b6b80; font-size:.85rem; }
-.metric-value { color:#17365e; font-size:1.8rem; font-weight:750; }
-.section-title { color:#183b65; font-size:1.2rem; font-weight:700; margin:.3rem 0 .8rem 0; }
-div[data-testid="stSidebar"] { background:#f3f6fb; }
-.stButton>button { border-radius:9px; }
+.block-container { padding-top:1.35rem; padding-bottom:2.4rem; max-width:1500px; }
+[data-testid="stAppViewContainer"] {
+ background:radial-gradient(circle at 8% 2%,rgba(36,99,166,.13),transparent 28%),
+ radial-gradient(circle at 95% 10%,rgba(22,166,161,.10),transparent 25%); }
+.hero { background:linear-gradient(120deg,#12233f 0%,#20558e 58%,#168f91 100%);
+ color:#fff; padding:1.8rem 2rem; border-radius:22px; margin:0 0 1.25rem 0;
+ box-shadow:0 12px 30px rgba(16,44,78,.18); position:relative; overflow:hidden; }
+.hero:after { content:""; position:absolute; width:220px; height:220px; right:-60px; top:-95px;
+ border:1px solid rgba(255,255,255,.18); border-radius:50%;
+ box-shadow:0 0 0 28px rgba(255,255,255,.04),0 0 0 58px rgba(255,255,255,.035); }
+.hero h1 { color:#fff !important; margin:0 0 .4rem 0; font-size:clamp(1.65rem,3vw,2.35rem); font-weight:800; }
+.hero p { color:#e5f1ff !important; margin:0; font-size:1rem; }
+.metric-card { background:linear-gradient(145deg,rgba(42,103,163,.13),rgba(22,166,161,.08));
+ border:1px solid rgba(100,145,185,.28); border-radius:18px; padding:1.15rem 1.2rem;
+ min-height:112px; box-shadow:0 6px 18px rgba(20,55,90,.06); }
+.metric-label { color:inherit; opacity:.75; font-size:.86rem; font-weight:600; }
+.metric-value { color:inherit; font-size:2rem; font-weight:850; margin-top:.2rem; }
+.section-title { color:inherit; font-size:1.18rem; font-weight:800; margin:.35rem 0 .85rem 0; }
+.login-panel { padding:1.25rem 1.35rem; border:1px solid rgba(120,150,180,.28);
+ border-radius:18px; background:rgba(128,155,185,.08); }
+div[data-testid="stSidebar"] { border-right:1px solid rgba(120,150,180,.2); }
+.stButton>button,.stFormSubmitButton>button { border-radius:11px; font-weight:650; min-height:2.65rem; }
+.stTextInput input,.stTextArea textarea,.stSelectbox div[data-baseweb="select"] { border-radius:10px; }
+div[data-testid="stVerticalBlockBorderWrapper"] { border-radius:15px; }
+[data-testid="stMetric"] { background:rgba(100,145,185,.09); padding:14px; border-radius:14px; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -107,24 +121,67 @@ def require_role(*roles):
     return st.session_state.user["role"] in roles
 
 def login_screen():
-    st.markdown('<div class="hero"><h1>🎓 Campus Operations & Student Services</h1><p>Your campus service hub — simple, organized, and accessible.</p></div>', unsafe_allow_html=True)
-    left, right = st.columns([1.15, 1])
-    with left:
-        st.subheader("Welcome back")
-        st.write("Sign in to submit service requests, report campus issues, and view announcements.")
-        st.info("Demo administrator: **admin**  |  Password: **Admin123!**\n\nChange this password after your first login before using real data.")
-    with right:
-        with st.form("login_form"):
-            username = st.text_input("Username")
-            password = st.text_input("Password", type="password")
-            submitted = st.form_submit_button("Sign in", use_container_width=True)
-        if submitted:
-            user = query("SELECT * FROM users WHERE username=? AND active=1", (username.strip(),))
-            if user and verify_password(password, user[0]["password_hash"]):
-                st.session_state.user = dict(user[0])
-                st.rerun()
-            else:
-                st.error("Invalid username or password, or account is inactive.")
+    st.markdown(
+        '<div class="hero"><h1>🎓 Campus Operations & Student Services</h1>'
+        '<p>One campus. One portal. Easier student services and smarter campus operations.</p></div>',
+        unsafe_allow_html=True
+    )
+    intro, access = st.columns([1.05, 1], gap="large")
+    with intro:
+        st.markdown("### Your campus, connected.")
+        st.write("Access student support, follow your requests, report campus concerns, and stay updated with official announcements.")
+        st.markdown("#### What you can do")
+        for item in ["🧾 Request certificates and student assistance",
+                     "🏫 Report maintenance and campus concerns",
+                     "📢 Read campus announcements",
+                     "📍 Track the progress of your submissions"]:
+            st.write(item)
+        st.info("**Admin demo account**  \\nUsername: `admin`  \\nPassword: `Admin123!`")
+        st.caption("For demonstration only. Change the demo password before public use.")
+    with access:
+        st.markdown('<div class="login-panel">', unsafe_allow_html=True)
+        login_tab, register_tab = st.tabs(["🔐 Sign in", "✨ Student registration"])
+        with login_tab:
+            st.subheader("Welcome back")
+            with st.form("login_form"):
+                username = st.text_input("Username", placeholder="Enter your username")
+                password = st.text_input("Password", type="password", placeholder="Enter your password")
+                submitted = st.form_submit_button("Sign in to portal", use_container_width=True, type="primary")
+            if submitted:
+                user = query("SELECT * FROM users WHERE username=? AND active=1", (username.strip(),))
+                if user and verify_password(password, user[0]["password_hash"]):
+                    st.session_state.user = dict(user[0])
+                    st.rerun()
+                else:
+                    st.error("Invalid username/password, or this account is inactive.")
+        with register_tab:
+            st.subheader("Create your student account")
+            st.caption("Registration is open for student accounts. Staff and Admin accounts must be created by an administrator.")
+            with st.form("student_registration"):
+                reg_name = st.text_input("Full name", placeholder="e.g. Juan Dela Cruz")
+                reg_email = st.text_input("School email", placeholder="name@school.edu")
+                reg_username = st.text_input("Create username", placeholder="Choose a username")
+                reg_password = st.text_input("Create password", type="password", placeholder="At least 8 characters")
+                reg_confirm = st.text_input("Confirm password", type="password")
+                register = st.form_submit_button("Create student account", use_container_width=True, type="primary")
+            if register:
+                if not all([reg_name.strip(), reg_email.strip(), reg_username.strip(), reg_password, reg_confirm]):
+                    st.error("Please complete all fields.")
+                elif len(reg_password) < 8:
+                    st.error("Password must contain at least 8 characters.")
+                elif reg_password != reg_confirm:
+                    st.error("Passwords do not match.")
+                else:
+                    try:
+                        execute(
+                            "INSERT INTO users(username,password_hash,full_name,role,email,active,created_at) VALUES(?,?,?,?,?,?,?)",
+                            (reg_username.strip(), hash_password(reg_password), reg_name.strip(), "Student",
+                             reg_email.strip(), 1, now())
+                        )
+                        st.success("Student account created! You can now sign in using your new username and password.")
+                    except sqlite3.IntegrityError:
+                        st.error("That username is already taken. Please choose another one.")
+        st.markdown('</div>', unsafe_allow_html=True)
 
 if not logged_in():
     login_screen()
@@ -132,7 +189,8 @@ if not logged_in():
 
 user = st.session_state.user
 with st.sidebar:
-    st.markdown("## 🎓 Campus Portal")
+    st.markdown("## 🎓 Campus Connect")
+    st.caption("OPERATIONS • SERVICES • COMMUNITY")
     st.caption(f"Signed in as **{user['full_name']}**")
     st.caption(f"Role: {user['role']}")
     st.divider()
@@ -262,7 +320,8 @@ elif page == "Announcements":
                     st.rerun()
                 else:
                     st.error("Enter both a title and announcement.")
-    announcements = query("SELECT * FROM announcements WHERE audience IN ('Everyone',?) ORDER BY id DESC", (user["role"] if user["role"] in ("Students","Staff") else "Everyone",))
+    audience_role = "Students" if user["role"] == "Student" else user["role"]
+    announcements = query("SELECT * FROM announcements WHERE audience IN ('Everyone',?) ORDER BY id DESC", (audience_role,))
     for a in announcements:
         with st.container(border=True):
             st.markdown(f"### {a['title']}")

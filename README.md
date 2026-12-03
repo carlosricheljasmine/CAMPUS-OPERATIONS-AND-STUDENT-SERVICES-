@@ -4,6 +4,7 @@ A Streamlit + SQLite demo portal for student service requests, campus issue repo
 
 ## Features
 - Login with role-based navigation (Admin, Staff, Student)
+- Open student self-registration (new accounts are assigned the Student role)
 - Dashboard summary and latest announcements
 - Student service request submission and staff status updates
 - Campus facility/operations reports and status tracking
@@ -38,3 +39,7 @@ SQLite database file: `campus_ops.db`. It is initialized automatically on first 
 
 ## Important limitations
 This is a student project prototype. It uses local SQLite storage and basic role-based access. Before real deployment, add password reset, audit logs, CSRF/session hardening, backups, stronger authorization review, privacy notices, and a managed database.
+
+
+## Student registration
+Students can create their own accounts from the **Student registration** tab on the login page. New public registrations are always assigned the `Student` role. Admin and Staff accounts can only be created by an administrator.

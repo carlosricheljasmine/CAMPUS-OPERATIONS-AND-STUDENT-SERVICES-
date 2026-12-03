@@ -3,6 +3,12 @@
 Mark each item after testing. Use fictional data.
 
 ## Login and access
+- [ ] Student can open the Student registration tab.
+- [ ] Student can create an account with complete valid details.
+- [ ] New public registrations are assigned the Student role.
+- [ ] Duplicate usernames are rejected.
+- [ ] Passwords under 8 characters are rejected.
+- [ ] Password confirmation mismatch is rejected.
 - [ ] Correct admin credentials allow login.
 - [ ] Incorrect password is rejected.
 - [ ] Inactive account cannot log in.

@@ -14,14 +14,14 @@ The Campus Operations and Student Services System is a web-based portal designed
 
 ## 3. Scope
 ### Included
-Login, role-based navigation, dashboard counters, service request creation and tracking, campus issue reporting, announcements, account management, and SQLite persistence.
+Login, student self-registration, role-based navigation, dashboard counters, service request creation and tracking, campus issue reporting, announcements, account management, and SQLite persistence.
 ### Not included
 Integration with official student records, payment systems, SMS/email notifications, single sign-on, or production-grade identity verification.
 
 ## 4. User Roles
 - **Admin:** manage accounts; view and update requests/reports; publish announcements.
 - **Staff:** view and update service requests/reports; publish announcements.
-- **Student:** submit and view own requests/reports; read announcements.
+- **Student:** can self-register, submit and view own requests/reports, and read announcements. Public registration always creates a Student account.
 
 ## 5. Technology
 - Python
