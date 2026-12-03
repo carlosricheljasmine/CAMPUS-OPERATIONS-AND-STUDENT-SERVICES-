@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Lost-and-Found Pattern Mining & Smart Item Matching</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>Campus Lost &amp;<br>Found Analytics</h1>
+      </div>
+
+      <div class="filters-group">
+        <div class="filter-item">
+          <label for="campusFilter">Campus</label>
+          <select id="campusFilter">
+            <option value="all">[ All Campuses ]</option>
+            <option value="Main Campus">Main Campus</option>
+            <option value="North Campus">North Campus</option>
+            <option value="Engineering Quad">Engineering Quad</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="zoneFilter">Building / Zone</label>
+          <select id="zoneFilter">
+            <option value="all">[ All Buildings ]</option>
+            <option value="Library">Library</option>
+            <option value="Classrooms">Classrooms</option>
+            <option value="Cafeteria">Cafeteria</option>
+            <option value="Gym">Gym</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="categoryFilter">Item Category</label>
+          <select id="categoryFilter">
+            <option value="all">[ All Categories ]</option>
+            <option value="Drinkware">Drinkware</option>
+            <option value="ID / Cards">ID / Cards</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Accessories">Accessories</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="timeFilter">Time Slot</label>
+          <select id="timeFilter">
+            <option value="all">[ All Periods ]</option>
+            <option value="Morning (8AM–12PM)">Morning (8AM–12PM)</option>
+            <option value="Afternoon (12PM–5PM)">Afternoon (12PM–5PM)</option>
+            <option value="Evening (5PM–10PM)">Evening (5PM–10PM)</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="termFilter">Academic Term</label>
+          <select id="termFilter">
+            <option value="all">[ All Semesters ]</option>
+            <option value="Fall 2026">Fall 2026</option>
+            <option value="Spring 2026">Spring 2026</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="toggleModeBtn" class="mode-btn">Mode: Placeholder View</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="page-header">
+        <h2>Campus Lost-and-Found Pattern Mining &amp; Smart Item Matching</h2>
+        <p class="subtitle">Using Association Rule Mining (Apriori / FP-Growth) and Classification</p>
+      </header>
+
+      <!-- Top KPI Cards -->
+      <section class="kpi-grid">
+        <div class="kpi-card kpi-blue">
+          <span class="kpi-title">Total Reports</span>
+          <span class="kpi-value" id="kpiTotalReports">—</span>
+        </div>
+        <div class="kpi-card kpi-green">
+          <span class="kpi-title">Recovery Rate</span>
+          <span class="kpi-value" id="kpiRecoveryRate">—</span>
+        </div>
+        <div class="kpi-card kpi-orange">
+          <span class="kpi-title">Unclaimed Items</span>
+          <span class="kpi-value" id="kpiUnclaimed">—</span>
+        </div>
+        <div class="kpi-card kpi-purple">
+          <span class="kpi-title">Smart Matches</span>
+          <span class="kpi-value" id="kpiSmartMatches">—</span>
+        </div>
+      </section>
+
+      <!-- Middle Charts Row -->
+      <section class="charts-grid">
+        <!-- Bar Chart Card -->
+        <div class="panel-card">
+          <h3 class="panel-title" id="zoneChartTitle">Loss Incidents by Campus Zone (Placeholder)</h3>
+          <div class="chart-wrapper bar-wrapper">
+            <canvas id="zoneBarChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Donut Chart Card -->
+        <div class="panel-card">
+          <h3 class="panel-title" id="statusChartTitle">Recovery Status Breakdown (Placeholder)</h3>
+          <div class="donut-container">
+            <div class="chart-wrapper donut-wrapper">
+              <canvas id="statusDonutChart"></canvas>
+              <div class="donut-center-label" id="donutCenterLabel">100%</div>
+            </div>
+            <ul class="custom-legend">
+              <li><span class="dot dot-green"></span> Claimed</li>
+              <li><span class="dot dot-blue"></span> Matched / Pending</li>
+              <li><span class="dot dot-orange"></span> Unclaimed</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Row -->
+      <section class="bottom-grid">
+        <!-- Horizontal Feature Importance Card -->
+        <div class="panel-card">
+          <h3 class="panel-title">Recovery Prediction Feature Importance</h3>
+          <div class="feature-list" id="featureImportanceList">
+            <div class="feature-row">
+              <span class="feature-label">Description Similarity</span>
+              <div class="feature-bar-track">
+                <div class="feature-bar-fill" style="width: 85%;"></div>
+              </div>
+            </div>
+            <div class="feature-row">
+              <span class="feature-label">ID / Name Tag Present</span>
+              <div class="feature-bar-track">
+                <div class="feature-bar-fill" style="width: 70%;"></div>
+              </div>
+            </div>
+            <div class="feature-row">
+              <span class="feature-label">Location Match</span>
+              <div class="feature-bar-track">
+                <div class="feature-bar-fill" style="width: 52%;"></div>
+              </div>
+            </div>
+            <div class="feature-row">
+              <span class="feature-label">Days Unclaimed</span>
+              <div class="feature-bar-track">
+                <div class="feature-bar-fill" style="width: 34%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smart Item Matching Queue Table -->
+        <div class="panel-card">
+          <h3 class="panel-title" id="queueTitle">Smart Item Matching Queue (Sample Layout)</h3>
+          <div class="table-container">
+            <table class="matching-table">
+              <thead>
+                <tr>
+                  <th>Pair ID</th>
+                  <th>Item &amp; Zone</th>
+                  <th>Match Score</th>
+                </tr>
+              </thead>
+              <tbody id="matchingTableBody">
+                <tr>
+                  <td>M-01</td>
+                  <td>Tumbler • Library</td>
+                  <td>High (Placeholder)</td>
+                </tr>
+                <tr>
+                  <td>M-02</td>
+                  <td>Student ID • Room 204</td>
+                  <td>High (Placeholder)</td>
+                </tr>
+                <tr>
+                  <td>M-03</td>
+                  <td>Umbrella • Cafeteria</td>
+                  <td>Moderate (Placeholder)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Decision Support Banner -->
+      <footer class="decision-banner">
+        Decision Support: Automated candidate matching &amp; preventive security alerts populated from analyzed records.
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
