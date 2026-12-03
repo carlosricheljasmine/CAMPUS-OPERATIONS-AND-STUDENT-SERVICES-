@@ -6,205 +6,246 @@
   <title>Campus Lost-and-Found Pattern Mining & Smart Item Matching</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-  <div class="dashboard-wrapper">
-    <!-- Left Sidebar -->
+  <div class="app-container">
+    <!-- Left Dark Navy Sidebar -->
     <aside class="sidebar">
-      <div class="sidebar-header">
-        <h1>Campus Lost &amp;<br>Found Analytics</h1>
+      <div class="sidebar-title">
+        Campus Lost &amp;<br>Found Analytics
       </div>
 
-      <div class="filters">
-        <div class="filter-group">
-          <label for="campus-filter">Campus</label>
-          <div class="select-wrapper">
-            <select id="campus-filter">
-              <option value="all">[ All Campuses ]</option>
-              <option value="main">Main Campus</option>
-              <option value="north">North Science Campus</option>
-              <option value="south">South Arts Campus</option>
-            </select>
-          </div>
+      <div class="filter-stack">
+        <div class="filter-box">
+          <label for="f-campus">Campus</label>
+          <select id="f-campus">
+            <option value="all">[ All Campuses ]</option>
+            <option value="main">Main Campus</option>
+            <option value="north">North Campus</option>
+            <option value="south">South Campus</option>
+          </select>
         </div>
 
-        <div class="filter-group">
-          <label for="building-filter">Building / Zone</label>
-          <div class="select-wrapper">
-            <select id="building-filter">
-              <option value="all">[ All Buildings ]</option>
-              <option value="library">Library</option>
-              <option value="classrooms">Classrooms</option>
-              <option value="cafeteria">Cafeteria</option>
-              <option value="gym">Gym</option>
-            </select>
-          </div>
+        <div class="filter-box">
+          <label for="f-building">Building / Zone</label>
+          <select id="f-building">
+            <option value="all">[ All Buildings ]</option>
+            <option value="library">Library</option>
+            <option value="classrooms">Classrooms</option>
+            <option value="cafeteria">Cafeteria</option>
+            <option value="gym">Gym</option>
+          </select>
         </div>
 
-        <div class="filter-group">
-          <label for="category-filter">Item Category</label>
-          <div class="select-wrapper">
-            <select id="category-filter">
-              <option value="all">[ All Categories ]</option>
-              <option value="electronics">Electronics &amp; Gadgets</option>
-              <option value="ids">Student IDs &amp; Wallets</option>
-              <option value="personal">Tumblers &amp; Umbrellas</option>
-              <option value="books">Books &amp; Bags</option>
-            </select>
-          </div>
+        <div class="filter-box">
+          <label for="f-category">Item Category</label>
+          <select id="f-category">
+            <option value="all">[ All Categories ]</option>
+            <option value="tumblers">Tumblers &amp; Umbrellas</option>
+            <option value="ids">Student IDs &amp; Wallets</option>
+            <option value="electronics">Electronics</option>
+          </select>
         </div>
 
-        <div class="filter-group">
-          <label for="time-filter">Time Slot</label>
-          <div class="select-wrapper">
-            <select id="time-filter">
-              <option value="all">[ All Periods ]</option>
-              <option value="morning">Morning (7:00 AM - 12:00 PM)</option>
-              <option value="afternoon">Afternoon (12:00 PM - 5:00 PM)</option>
-              <option value="evening">Evening (5:00 PM - 9:00 PM)</option>
-            </select>
-          </div>
+        <div class="filter-box">
+          <label for="f-time">Time Slot</label>
+          <select id="f-time">
+            <option value="all">[ All Periods ]</option>
+            <option value="morning">Morning</option>
+            <option value="afternoon">Afternoon</option>
+            <option value="evening">Evening</option>
+          </select>
         </div>
 
-        <div class="filter-group">
-          <label for="term-filter">Academic Term</label>
-          <div class="select-wrapper">
-            <select id="term-filter">
-              <option value="all">[ All Semesters ]</option>
-              <option value="1st">1st Semester 2025-2026</option>
-              <option value="2nd">2nd Semester 2025-2026</option>
-              <option value="summer">Summer Term 2026</option>
-            </select>
-          </div>
+        <div class="filter-box">
+          <label for="f-term">Academic Term</label>
+          <select id="f-term">
+            <option value="all">[ All Semesters ]</option>
+            <option value="sem1">1st Semester</option>
+            <option value="sem2">2nd Semester</option>
+          </select>
         </div>
       </div>
     </aside>
 
-    <!-- Main Content -->
-    <main class="main-content">
-      <header class="page-header">
-        <h2>Campus Lost-and-Found Pattern Mining &amp; Smart Item Matching</h2>
-        <p class="subtitle">Using Association Rule Mining (Apriori / FP-Growth) and Classification</p>
+    <!-- Right Main Dashboard Area -->
+    <main class="main-panel">
+      <header class="top-header">
+        <h1>Campus Lost-and-Found Pattern Mining &amp; Smart Item Matching</h1>
+        <p>Using Association Rule Mining (Apriori / FP-Growth) and Classification</p>
       </header>
 
-      <!-- KPI Summary Cards -->
-      <section class="kpi-row">
+      <!-- 4 Pastel KPI Cards -->
+      <section class="kpi-grid">
         <div class="kpi-card kpi-blue">
-          <span class="kpi-title">Total Reports</span>
-          <span class="kpi-value" id="kpi-total">—</span>
+          <div class="kpi-label">Total Reports</div>
+          <div class="kpi-dash" id="val-total">—</div>
         </div>
         <div class="kpi-card kpi-green">
-          <span class="kpi-title">Recovery Rate</span>
-          <span class="kpi-value" id="kpi-recovery">—</span>
+          <div class="kpi-label">Recovery Rate</div>
+          <div class="kpi-dash" id="val-recovery">—</div>
         </div>
         <div class="kpi-card kpi-orange">
-          <span class="kpi-title">Unclaimed Items</span>
-          <span class="kpi-value" id="kpi-unclaimed">—</span>
+          <div class="kpi-label">Unclaimed Items</div>
+          <div class="kpi-dash" id="val-unclaimed">—</div>
         </div>
         <div class="kpi-card kpi-purple">
-          <span class="kpi-title">Smart Matches</span>
-          <span class="kpi-value" id="kpi-matches">—</span>
+          <div class="kpi-label">Smart Matches</div>
+          <div class="kpi-dash" id="val-matches">—</div>
         </div>
       </section>
 
-      <!-- Middle Charts Row -->
-      <section class="charts-row">
-        <div class="card chart-card">
-          <h3 class="card-title">Loss Incidents by Campus Zone (Placeholder)</h3>
-          <div class="bar-chart-container">
-            <canvas id="zoneBarChart"></canvas>
-          </div>
-        </div>
-
-        <div class="card chart-card">
-          <h3 class="card-title">Recovery Status Breakdown (Placeholder)</h3>
-          <div class="donut-wrapper">
-            <div class="donut-canvas-box">
-              <canvas id="statusDonutChart"></canvas>
-              <div class="donut-center-label">100%</div>
+      <!-- Middle Row: 2 Chart Cards -->
+      <section class="mid-grid">
+        <!-- Left Card: Loss Incidents by Campus Zone (Placeholder) -->
+        <div class="white-card">
+          <div class="card-heading">Loss Incidents by Campus Zone (Placeholder)</div>
+          <div class="zone-bar-chart" id="zone-chart">
+            <div class="bar-col">
+              <div class="bar-rect bar-blue" id="bar-lib" style="height: 112px;"></div>
+              <span class="bar-name">Library</span>
             </div>
-            <ul class="donut-legend">
-              <li><span class="dot dot-green"></span>Claimed</li>
-              <li><span class="dot dot-blue"></span>Matched / Pending</li>
-              <li><span class="dot dot-orange"></span>Unclaimed</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- Bottom Row -->
-      <section class="bottom-row">
-        <!-- Feature Importance -->
-        <div class="card">
-          <h3 class="card-title">Recovery Prediction Feature Importance</h3>
-          <div class="feature-list">
-            <div class="feature-item">
-              <span class="feature-label">Description Similarity</span>
-              <div class="feature-bar-track">
-                <div class="feature-bar-fill" style="width: 92%;"></div>
-              </div>
+            <div class="bar-col">
+              <div class="bar-rect bar-green" id="bar-cls" style="height: 140px;"></div>
+              <span class="bar-name">Classrooms</span>
             </div>
-            <div class="feature-item">
-              <span class="feature-label">ID / Name Tag Present</span>
-              <div class="feature-bar-track">
-                <div class="feature-bar-fill" style="width: 76%;"></div>
-              </div>
+            <div class="bar-col">
+              <div class="bar-rect bar-orange" id="bar-caf" style="height: 84px;"></div>
+              <span class="bar-name">Cafeteria</span>
             </div>
-            <div class="feature-item">
-              <span class="feature-label">Location Match</span>
-              <div class="feature-bar-track">
-                <div class="feature-bar-fill" style="width: 56%;"></div>
-              </div>
-            </div>
-            <div class="feature-item">
-              <span class="feature-label">Days Unclaimed</span>
-              <div class="feature-bar-track">
-                <div class="feature-bar-fill" style="width: 36%;"></div>
-              </div>
+            <div class="bar-col">
+              <div class="bar-rect bar-purple" id="bar-gym" style="height: 56px;"></div>
+              <span class="bar-name">Gym</span>
             </div>
           </div>
         </div>
 
-        <!-- Smart Item Matching Queue -->
-        <div class="card">
-          <h3 class="card-title">Smart Item Matching Queue (Sample Layout)</h3>
-          <div class="table-container">
-            <table class="matching-table">
-              <thead>
-                <tr>
-                  <th>Pair ID</th>
-                  <th>Item &amp; Zone</th>
-                  <th>Match Score</th>
-                </tr>
-              </thead>
-              <tbody id="matching-tbody">
-                <tr>
-                  <td>M-01</td>
-                  <td>Tumbler • Library</td>
-                  <td>High (Placeholder)</td>
-                </tr>
-                <tr>
-                  <td>M-02</td>
-                  <td>Student ID • Room 204</td>
-                  <td>High (Placeholder)</td>
-                </tr>
-                <tr>
-                  <td>M-03</td>
-                  <td>Umbrella • Cafeteria</td>
-                  <td>Moderate (Placeholder)</td>
-                </tr>
-              </tbody>
-            </table>
+        <!-- Right Card: Recovery Status Breakdown (Placeholder) -->
+        <div class="white-card">
+          <div class="card-heading">Recovery Status Breakdown (Placeholder)</div>
+          <div class="donut-section">
+            <div class="donut-svg-wrap">
+              <svg viewBox="0 0 160 160" width="152" height="152">
+                <!-- Circumference for r=54 is 2 * pi * 54 = 339.292 -->
+                <!-- Green (Claimed): ~44% = 149.3, starting from top-left (-162 deg) -->
+                <circle
+                  cx="80" cy="80" r="54"
+                  fill="none"
+                  stroke="#2e7d32"
+                  stroke-width="26"
+                  stroke-dasharray="152.7 339.3"
+                  transform="rotate(-162 80 80)"
+                />
+                <!-- Orange (Unclaimed): ~19% = 64.5, starting at 0 deg (right side) -->
+                <circle
+                  cx="80" cy="80" r="54"
+                  fill="none"
+                  stroke="#fb8c00"
+                  stroke-width="26"
+                  stroke-dasharray="64.5 339.3"
+                  transform="rotate(0 80 80)"
+                />
+                <!-- Blue (Matched / Pending): ~37% = 122.1, starting at 68 deg (bottom to left) -->
+                <circle
+                  cx="80" cy="80" r="54"
+                  fill="none"
+                  stroke="#1976d2"
+                  stroke-width="26"
+                  stroke-dasharray="122.1 339.3"
+                  transform="rotate(68 80 80)"
+                />
+              </svg>
+              <span class="donut-center-text">100%</span>
+            </div>
+
+            <div class="donut-legend">
+              <div class="legend-row">
+                <span class="legend-dot dot-green"></span>
+                <span>Claimed</span>
+              </div>
+              <div class="legend-row">
+                <span class="legend-dot dot-blue"></span>
+                <span>Matched / Pending</span>
+              </div>
+              <div class="legend-row">
+                <span class="legend-dot dot-orange"></span>
+                <span>Unclaimed</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Decision Support Banner -->
-      <footer class="decision-banner">
-        <p>Decision Support: Automated candidate matching &amp; preventive security alerts populated from analyzed records.</p>
+      <!-- Bottom Row: Feature Importance & Smart Item Matching Queue -->
+      <section class="bot-grid">
+        <!-- Left Card: Recovery Prediction Feature Importance -->
+        <div class="white-card">
+          <div class="card-heading">Recovery Prediction Feature Importance</div>
+          <div class="hbar-list">
+            <div class="hbar-row">
+              <span class="hbar-label">Description Similarity</span>
+              <div class="hbar-track">
+                <div class="hbar-fill" style="width: 92%;"></div>
+              </div>
+            </div>
+            <div class="hbar-row">
+              <span class="hbar-label">ID / Name Tag Present</span>
+              <div class="hbar-track">
+                <div class="hbar-fill" style="width: 76%;"></div>
+              </div>
+            </div>
+            <div class="hbar-row">
+              <span class="hbar-label">Location Match</span>
+              <div class="hbar-track">
+                <div class="hbar-fill" style="width: 56%;"></div>
+              </div>
+            </div>
+            <div class="hbar-row">
+              <span class="hbar-label">Days Unclaimed</span>
+              <div class="hbar-track">
+                <div class="hbar-fill" style="width: 36%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Card: Smart Item Matching Queue (Sample Layout) -->
+        <div class="white-card">
+          <div class="card-heading">Smart Item Matching Queue (Sample Layout)</div>
+          <table class="queue-table">
+            <thead>
+              <tr>
+                <th style="width: 24%;">Pair ID</th>
+                <th style="width: 44%;">Item &amp; Zone</th>
+                <th style="width: 32%;">Match Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>M-01</td>
+                <td>Tumbler • Library</td>
+                <td>High (Placeholder)</td>
+              </tr>
+              <tr>
+                <td>M-02</td>
+                <td>Student ID • Room 204</td>
+                <td>High (Placeholder)</td>
+              </tr>
+              <tr>
+                <td>M-03</td>
+                <td>Umbrella • Cafeteria</td>
+                <td>Moderate (Placeholder)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Bottom Green Decision Support Banner -->
+      <footer class="support-banner">
+        Decision Support: Automated candidate matching &amp; preventive security alerts populated from analyzed records.
       </footer>
     </main>
   </div>
